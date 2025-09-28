@@ -1,0 +1,318 @@
+﻿
+
+
+
+
+
+
+.genre-page-container {
+    padding-left: 20px; /* thụt trái */
+    padding-right: 20px; /* thụt phải */
+    max-width: 1200px; /* giới hạn chiều rộng */
+    margin: 0 auto; /* căn giữa container */
+    user-select: none; /* Chrome, Edge */
+    -webkit-user-select: none; /* Safari */
+    -moz-user-select: none; /* Firefox */
+    -ms-user-select: none; /* IE/Edge */
+}
+
+
+
+
+.genres-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.genres-search {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: #1a1a1a;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    color: #fff;
+}
+
+    .genres-search h2 {
+        margin-bottom: 1rem;
+        color: #77dd77;
+    }
+
+    .genres-search label {
+        margin-right: 1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .genres-search button {
+        margin-top: 1rem;
+        background: #77dd77;
+        border: none;
+        padding: 0.5rem 1.5rem;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        color: #0f0f0f;
+        transition: all 0.3s ease;
+    }
+
+        .genres-search button:hover {
+            background: #34d399;
+        }
+
+
+
+
+
+
+
+/* Novel Item */
+.novel-item {
+    display: flex;
+    gap: 1.5rem;
+    background: #111827;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .novel-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+.novel-cover {
+    width: 160px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 0.5rem 0 0 0.5rem;
+}
+
+.novel-info {
+    flex: 1;
+    padding: 1rem;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+    .novel-info h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin: 0;
+        color: #77dd77;
+    }
+
+    .novel-info .author {
+        margin-top: 0.5rem;
+        font-size: 0.95rem;
+        color: #d1d5db;
+    }
+.novel-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+}
+
+    .novel-item.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+
+
+
+
+
+
+
+
+.genres-label {
+    margin-top: 0.75rem;
+    font-weight: 600;
+    color: #77dd77;
+}
+
+.genre-tags {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.genre-tag {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+    /* Tag màu khác nhau */
+    .genre-tag.match {
+        background-color: #77dd77;
+        color: #0f0f0f;
+    }
+
+    .genre-tag.unmatch {
+        background-color: #374151;
+        color: #d1d5db;
+    }
+.selected-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.genre-tag {
+    display: inline-flex;
+    align-items: center;
+    background-color: #f0f0f0;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+    .genre-tag.match {
+        background-color: #007bff;
+        color: #fff;
+    }
+
+    .genre-tag .remove {
+        margin-left: 6px;
+        font-weight: bold;
+        cursor: pointer;
+        color: #fff;
+    }
+
+
+
+
+
+
+
+
+
+
+/*    phân trang*/
+.pagination-container {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.pagination {
+    display: inline-flex;
+    list-style: none;
+    padding: 0;
+    gap: 5px;
+}
+
+.page-item {
+}
+
+.page-link {
+    display: block;
+    padding: 6px 12px;
+    background-color: #28a745; /* xanh lá */
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+    .page-link:hover {
+        background-color: #ffd700; /* vàng */
+        color: #000;
+        transform: scale(1.1);
+    }
+
+.page-item.active .page-link {
+    background-color: #006400; /* xanh đậm */
+}
+
+.page-link.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.page-item.dots span {
+    display: block;
+    padding: 6px 12px;
+    color: #555;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Nút tìm kiếm mặc định */
+.btn-search {
+    background-color: #4CAF50; /* xanh lá */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Khi hover: nhấp nháy vàng-xanh 1 lần và phóng to nhẹ */
+@keyframes blinkHoverOnce {
+    0% {
+        background-color: #4CAF50;
+    }
+
+    50% {
+        background-color: #FFEB3B;
+    }
+    /* vàng */
+    100% {
+        background-color: #4CAF50;
+    }
+}
+
+.btn-search:hover {
+    animation: blinkHoverOnce 0.1s 3; /* chỉ nhấp nháy 1 lần */
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Khi click: nhấp nháy vàng-xanh 1 lần và phóng to hơn */
+@keyframes blinkClickOnce {
+    0% {
+        background-color: #2196F3;
+    }
+
+    50% {
+        background-color: #FFEB3B;
+    }
+    /* vàng */
+    100% {
+        background-color: #4CAF50;
+    }
+    /* xanh lá trở lại */
+}
+
+.btn-search:active {
+    animation: blinkClickOnce 0.1s 3;
+    transform: scale(1.1);
+}

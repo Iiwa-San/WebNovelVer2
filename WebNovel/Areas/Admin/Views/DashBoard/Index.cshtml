@@ -1,0 +1,144 @@
+﻿@{
+    Layout = "~/Areas/Admin/Views/Shared/_NovelAdminLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebNovel Admin Panel</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="~/Areas/Admin/CSS_SCRIPT/DashBoard/DashBoard.css" rel="stylesheet" />
+</head>
+<body>
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-bar">
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <div class="user-info">
+                <span>Welcome, Admin</span>
+                <div class="user-avatar">A</div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="content-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Total Novels</span>
+                            <i class="fas fa-book stat-icon"></i>
+                        </div>
+                        <div class="stat-value" data-value="@ViewBag.TotalNovels">0</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Active Users</span>
+                            <i class="fas fa-users stat-icon"></i>
+                        </div>
+                        <div class="stat-value" data-value="@ViewBag.ActiveUsers">0</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Total Chapters</span>
+                            <i class="fas fa-file-alt stat-icon"></i>
+                        </div>
+                        <div class="stat-value" data-value="@ViewBag.TotalChapters">0</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Coin Revenue</span>
+                            <i class="fas fa-coins stat-icon"></i>
+                        </div>
+                        <div class="stat-value" data-value="@ViewBag.CoinRevenue" data-currency="true">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NEW SECTION -->
+            <div class="dashboard-latest-section">
+                <div class="dashboard-box">
+                    <div class="dashboard-box-header">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Chương truyện vừa đăng</span>
+                    </div>
+                    <div class="dashboard-box-content">
+                        <p>@ViewBag.LatestChapter ?? "Chưa có chương nào"</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-box">
+                    <div class="dashboard-box-header">
+                        <i class="fas fa-book"></i>
+                        <span>Truyện vừa đăng</span>
+                    </div>
+                    <div class="dashboard-box-content">
+                        <p>@ViewBag.LatestNovel ?? "Chưa có truyện nào"</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-box">
+                    <div class="dashboard-box-header">
+                        <i class="fas fa-heart"></i>
+                        <span>Tổng lượt thích</span>
+                    </div>
+                    <div class="dashboard-box-content">
+                        <p class="stat-value" data-value="@ViewBag.TotalLikes">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animation Script -->
+    <script>
+        // easing function: easeOutCubic
+        function easeOutCubic(t) {
+            return 1 - Math.pow(1 - t, 3);
+        }
+
+        function animateValue(element, start, end, duration, prefix = "", suffix = "") {
+            let startTime = null;
+
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const elapsed = timestamp - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+
+                // áp dụng easing
+                const easedProgress = easeOutCubic(progress);
+
+                const current = Math.floor(start + (end - start) * easedProgress);
+                element.textContent = prefix + current.toLocaleString() + suffix;
+
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                }
+            }
+
+            requestAnimationFrame(step);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.stat-value').forEach(stat => {
+                let rawValue = stat.getAttribute("data-value");   // 👈 Lấy đúng data-value
+                let value = parseInt(rawValue);
+
+                // Nếu null hoặc NaN thì gán 0
+                if (isNaN(value)) value = 0;
+
+                // Kiểm tra có data-currency thì mới thêm $
+                let isRevenue = stat.getAttribute("data-currency") === "true";
+
+                animateValue(stat, 0, value, 2000, isRevenue ? "$" : "");
+            });
+        });
+    </script>
+
+</body>
+</html>
